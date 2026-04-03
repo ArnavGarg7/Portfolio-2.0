@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnav Garg — Developer Portfolio</title>
+  <link rel="icon" type="image/jpeg" href="favicon.jpeg" />
+  <meta name="description"
+    content="Arnav Garg — Frontend Developer, React specialist, problem solver. Explore projects, skills, and get in touch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Custom Cursor + Trail Canvas -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <canvas id="trailCanvas"></canvas>
+
+  <!-- Particle / Matrix Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Terminal Boot Loader -->
+  <div class="boot-loader" id="bootLoader">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">arnav.exe</span>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <p class="term-line">> Initializing Arnav.exe...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-overlay hidden" id="cmdOverlay">
+    <div class="cmd-palette" id="cmdPalette">
+      <div class="cmd-search">
+        <span class="cmd-icon">⌘</span>
+        <input type="text" id="cmdInput" placeholder="Type a command or search..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults">
+        <button class="cmd-item" data-action="scroll" data-target="#hero"><span class="cmd-emoji">🏠</span> Go to
+          Home</button>
+        <button class="cmd-item" data-action="scroll" data-target="#about"><span class="cmd-emoji">👤</span> Go to
+          About</button>
+        <button class="cmd-item" data-action="scroll" data-target="#experience"><span class="cmd-emoji">💼</span> Go to
+          Experience</button>
+        <button class="cmd-item" data-action="scroll" data-target="#projects"><span class="cmd-emoji">🚀</span> Go to
+          Projects</button>
+        <button class="cmd-item" data-action="scroll" data-target="#playground"><span class="cmd-emoji">💻</span> Go to
+          Code Playground</button>
+        <button class="cmd-item" data-action="scroll" data-target="#skills"><span class="cmd-emoji">⚡</span> Go to
+          Skills</button>
+        <button class="cmd-item" data-action="scroll" data-target="#achievements"><span class="cmd-emoji">🏆</span> Go
+          to Achievements</button>
+        <button class="cmd-item" data-action="scroll" data-target="#testimonials"><span class="cmd-emoji">💬</span> Go
+          to Testimonials</button>
+        <button class="cmd-item" data-action="scroll" data-target="#contact"><span class="cmd-emoji">✉️</span> Go to
+          Contact</button>
+        <button class="cmd-item" data-action="download"><span class="cmd-emoji">📄</span> Download Resume</button>
+        <button class="cmd-item" data-action="theme"><span class="cmd-emoji">🎨</span> Toggle Theme (Dark /
+          Light)</button>
+        <button class="cmd-item" data-action="matrix"><span class="cmd-emoji">🟢</span> Toggle Matrix Rain</button>
+        <button class="cmd-item" data-action="chat"><span class="cmd-emoji">🤖</span> Open AI Chat (Ask AG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="nav-brand">
+      <span class="brand-bracket">{</span>ARN<span class="brand-bracket">}</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        <span class="status-text">Open to Internships</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle Dark / Light">
+        <span class="theme-icon" id="themeIcon">☀️</span>
+      </button>
+      <button class="matrix-toggle" id="matrixToggle" aria-label="Toggle Matrix Rain" title="Toggle Matrix Rain">
+        <span>🟢</span>
+      </button>
+      <button class="cmd-trigger" id="cmdTrigger" title="Command Palette (Ctrl+K)">
+        <kbd>⌘K</kbd>
+      </button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero" data-title="Hello 👋">
+    <div class="hero-aurora"></div>
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Arnav Garg</h1>
+      <h2 class="hero-role">
+        <span class="typewriter" id="typewriter"></span>
+        <span class="cursor-blink">|</span>
+      </h2>
+      <p class="hero-description">
+        Innovative React Developer with a comprehensive background in building responsive, high-performance web
+        applications.
+        Proficient in modern JavaScript, HTML5, CSS, and progressive web technologies.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-glow">View Projects</a>
+        <a href="Curriculum Vitae.pdf" download class="btn-outline">Download Resume</a>
+      </div>
+      <div class="hero-scroll-indicator">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+    <!-- Spotify Now Playing Widget -->
+    <div class="spotify-widget" id="spotifyWidget" title="Click to Play/Pause">
+      <div class="spotify-album-art" id="spotifyArt">▶️</div>
+      <div class="spotify-info">
+        <div class="spotify-label" id="spotifyLabel">Now Playing</div>
+        <div class="spotify-track" id="spotifyTrack">Blinding Lights</div>
+        <div class="spotify-artist" id="spotifyArtist">The Weeknd</div>
+      </div>
+      <div class="spotify-bars" id="spotifyWave">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <audio id="spotifyAudio" class="hidden"></audio>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about" data-title="About Arnav">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">01.</span> About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a Computer Science undergraduate at <strong>University of Petroleum and Energy Studies</strong>
+            (expected 2028) with a strong interest in software development, AI, and data-driven systems. I work with
+            Python, C++, and web technologies to build practical, scalable solutions and continuously sharpen my
+            problem-solving skills through DSA.
+          </p>
+          <p>
+            Beyond tech, I actively contribute to communities like <strong>CSI</strong>, <strong>GDG</strong>, and the
+            <strong>Sports Committee</strong>, where I've led and organized large-scale events, building strong
+            leadership and teamwork skills. I'm also a <strong>national-level tennis player</strong>, bringing
+            discipline, consistency, and a competitive mindset into everything I do.
+          </p>
+        </div>
+        <div class="about-card glass-card">
+          <div class="about-avatar">
+            <img src="avatar.jpeg" alt="Arnav Garg" />
+          </div>
+          <div class="about-quick-facts">
+            <div class="fact"><span class="fact-icon">📍</span> Lucknow, India</div>
+            <div class="fact"><span class="fact-icon">🎓</span> UPES — B.Tech CSE</div>
+            <div class="fact"><span class="fact-icon">💼</span> Open for Internships</div>
+            <div class="fact"><span class="fact-icon">🎾</span> National-Level Tennis Player</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section — Enhanced Interactive Timeline -->
+  <section class="section" id="experience" data-title="Experience">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">02.</span> Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item glass-card" data-expandable>
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div class="timeline-date">06/2026 – 07/2026</div>
+            <h3>AIML Intern (TasteAI Division)</h3>
+            <p class="timeline-company">TagTaste Foods Private Limited</p>
+            <span class="expand-hint">Click to expand ▾</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li>Worked closely with the team on real-world applications of Artificial Intelligence within the TasteAI ecosystem</li>
+              <li>Developed practical skills and gained direct industry exposure to AI implementation</li>
+            </ul>
+            <div class="timeline-tech-tags">
+              <span>Artificial Intelligence</span><span>Machine Learning</span><span>TasteAI</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item glass-card" data-expandable>
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div class="timeline-date">06/2025 – 08/2025</div>
+            <h3>AI Intern</h3>
+            <p class="timeline-company">Mirai School of Technology · Remote</p>
+            <span class="expand-hint">Click to expand ▾</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li>Designed AI-driven models for detecting mental health deterioration using behavioral patterns</li>
+              <li>Conducted NLP-based sentiment analysis using spaCy and Scikit-learn</li>
+              <li>Explored ethical AI approaches for bias mitigation and interpretability</li>
+            </ul>
+            <div class="timeline-tech-tags">
+              <span>Python</span><span>spaCy</span><span>Scikit-learn</span><span>NLP</span><span>AI/ML</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item glass-card" data-expandable>
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div class="timeline-date">05/2025 – 07/2025</div>
+            <h3>Social Intern</h3>
+            <p class="timeline-company">RightWalk Foundation · Lucknow</p>
+            <span class="expand-hint">Click to expand ▾</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li>Contributed to data-driven initiatives promoting educational equality and policy research</li>
+            </ul>
+            <div class="timeline-tech-tags">
+              <span>Data Analysis</span><span>Policy Research</span><span>Social Impact</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item glass-card" data-expandable>
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <div class="timeline-date">Remote</div>
+            <h3>Full Stack Developer</h3>
+            <p class="timeline-company">Unified Mentor Pvt. Ltd.</p>
+            <span class="expand-hint">Click to expand ▾</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li>Developed and maintained full-stack web applications</li>
+            </ul>
+            <div class="timeline-tech-tags">
+              <span>Full Stack</span><span>Web Development</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Positions of Responsibility Section -->
+  <section class="section" id="por" data-title="Positions of Responsibility">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">02.5</span> Positions of Responsibility</h2>
+      <div class="achievements-grid">
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">💻</div>
+          <h3>Core Member — CSI UPES</h3>
+          <p>Events and Management & Records Subcommittee</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">🏅</div>
+          <h3>Events Lead — Sphurit</h3>
+          <p>Official Sports Committee, UPES</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">🧠</div>
+          <h3>Core Member — Jigyasa</h3>
+          <p>UPES Quizzing Club</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">🌐</div>
+          <h3>Contributor — GDGoC</h3>
+          <p>Google Developer Group on Campus, UPES</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section" id="projects" data-title="Projects">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">03.</span> Featured Projects</h2>
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+        <button class="filter-btn" data-filter="ai">AI / ML</button>
+        <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+      </div>
+      <div class="projects-grid">
+        <a href="https://github.com/ArnavGarg7/FactForge" target="_blank" class="project-card glass-card"
+          data-category="ai" data-tilt>
+          <div class="project-icon">🧠</div>
+          <h3>FactForge</h3>
+          <p>AI-powered fact-checking tool built for the Google Gen AI Hackathon</p>
+          <div class="project-tech"><span>Gen AI</span><span>Google Gemini</span><span>Python</span></div>
+          <div class="project-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/ArnavGarg7/ai-resume-analyzer" target="_blank" class="project-card glass-card"
+          data-category="ai" data-tilt>
+          <div class="project-icon">📄</div>
+          <h3>AI Resume Analyzer</h3>
+          <p>Full-stack AI-powered resume analysis and review tool with SSR</p>
+          <div class="project-tech"><span>React Router</span><span>TypeScript</span><span>TailwindCSS</span></div>
+          <div class="project-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/ArnavGarg7/Nexus" target="_blank" class="project-card glass-card"
+          data-category="mobile" data-tilt>
+          <div class="project-icon">🦸</div>
+          <h3>Nexus</h3>
+          <p>Android app for comic book fans to navigate universes and discover reading paths</p>
+          <div class="project-tech"><span>Kotlin</span><span>Jetpack Compose</span><span>MVVM</span></div>
+          <div class="project-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/ArnavGarg7/medimeet" target="_blank" class="project-card glass-card"
+          data-category="fullstack" data-tilt>
+          <div class="project-icon">💬</div>
+          <h3>MediMeet</h3>
+          <p>Full-stack telemedicine platform with video consultations & scheduling</p>
+          <div class="project-tech"><span>Next.js</span><span>Prisma</span><span>Clerk</span><span>Vonage</span></div>
+          <div class="project-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/ArnavGarg7/Scholify" target="_blank" class="project-card glass-card"
+          data-category="fullstack" data-tilt>
+          <div class="project-icon">🎓</div>
+          <h3>Scholify</h3>
+          <p>Full-stack web application for tracking SGPA/CGPA, attendance, and placements</p>
+          <div class="project-tech"><span>React</span><span>Node.js</span><span>Database</span></div>
+          <div class="project-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/ArnavGarg7/B4B" target="_blank" class="project-card glass-card"
+          data-category="fullstack" data-tilt>
+          <div class="project-icon">🏛️</div>
+          <h3>PM-DDKY Build4Bharat</h3>
+          <p>Smart governance platform for PM DDKY initiative with data visualization</p>
+          <div class="project-tech"><span>JavaScript</span><span>Python</span><span>Data Analytics</span></div>
+          <div class="project-link-arrow">→</div>
+        </a>
+        <a href="https://github.com/ArnavGarg7/applied-machine-learning" target="_blank" class="project-card glass-card"
+          data-category="ai" data-tilt>
+          <div class="project-icon">📊</div>
+          <h3>Applied Machine Learning</h3>
+          <p>ML implementations for academic coursework using real-world datasets</p>
+          <div class="project-tech"><span>Python</span><span>Jupyter</span><span>Scikit-learn</span></div>
+          <div class="project-link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Playground Section -->
+  <section class="section" id="playground" data-title="Code Playground">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">04.</span> Live Code Playground</h2>
+      <p class="section-subtitle">Try running some JavaScript right here — no setup needed.</p>
+      <div class="playground-container glass-card">
+        <div class="playground-editor">
+          <div class="playground-toolbar">
+            <span class="playground-file">script.js</span>
+            <button class="playground-run btn-glow" id="playgroundRun">▶ Run</button>
+          </div>
+          <textarea id="playgroundCode" spellcheck="false">// Welcome to the playground! ✨
+// Try running some JavaScript:
+
+const greet = name => `Hey ${name}! 👋`;
+
+console.log(greet('World'));
+console.log('2 + 2 =', 2 + 2);
+
+// Try anything — loops, arrays, objects
+[1, 2, 3, 4, 5]
+  .map(n => n ** 2)
+  .forEach(n => console.log('Square:', n));</textarea>
+        </div>
+        <div class="playground-output">
+          <div class="playground-toolbar">
+            <span class="playground-file">Console Output</span>
+            <button class="playground-clear" id="playgroundClear">Clear</button>
+          </div>
+          <pre id="playgroundConsole"><span class="output-muted">// Output will appear here...</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GitHub Heatmap Section -->
+  <section class="section" id="github" data-title="GitHub Activity">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">05.</span> GitHub Activity</h2>
+      <div class="github-heatmap-wrapper glass-card">
+        <div class="github-header">
+          <div class="github-profile">
+            <img src="avatar.jpeg" alt="Arnav Garg" class="github-avatar" />
+            <div>
+              <div class="github-username">ArnavGarg7</div>
+              <div class="github-bio">Web Dev | DSA | Competitive Programming 🚀</div>
+            </div>
+          </div>
+          <a href="https://github.com/ArnavGarg7" target="_blank" class="btn-outline btn-sm">View Profile →</a>
+        </div>
+        <div class="github-heatmap" id="githubHeatmap">
+          <!-- Generated by JS -->
+        </div>
+        <div class="github-legend">
+          <span>Less</span>
+          <div class="legend-cell" style="opacity:0.15"></div>
+          <div class="legend-cell" style="opacity:0.35"></div>
+          <div class="legend-cell" style="opacity:0.6"></div>
+          <div class="legend-cell" style="opacity:0.85"></div>
+          <div class="legend-cell" style="opacity:1"></div>
+          <span>More</span>
+        </div>
+        <div class="github-stats" id="githubStats">
+          <div class="gh-stat"><span class="gh-stat-num" id="ghRepos">—</span><span class="gh-stat-label">Repos</span>
+          </div>
+          <div class="gh-stat"><span class="gh-stat-num" id="ghStars">—</span><span class="gh-stat-label">Stars</span>
+          </div>
+          <div class="gh-stat"><span class="gh-stat-num" id="ghFollowers">—</span><span
+              class="gh-stat-label">Followers</span></div>
+          <div class="gh-stat"><span class="gh-stat-num" id="ghContribs">—</span><span
+              class="gh-stat-label">Contributions</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section" id="skills" data-title="Skills">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">06.</span> Skills & Tools</h2>
+      <div class="skills-constellation">
+        <div class="skill-group">
+          <h3 class="skill-group-title">Languages</h3>
+          <div class="skill-tags">
+            <span class="skill-tag" data-level="85">Python</span>
+            <span class="skill-tag" data-level="85">C++</span>
+            <span class="skill-tag" data-level="80">Java</span>
+            <span class="skill-tag" data-level="90">JavaScript</span>
+            <span class="skill-tag" data-level="75">TypeScript</span>
+            <span class="skill-tag" data-level="75">Kotlin</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Frontend</h3>
+          <div class="skill-tags">
+            <span class="skill-tag" data-level="85">React</span>
+            <span class="skill-tag" data-level="80">Next.js</span>
+            <span class="skill-tag" data-level="90">HTML5 & CSS3</span>
+            <span class="skill-tag" data-level="80">Tailwind CSS</span>
+            <span class="skill-tag" data-level="75">React Native</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Backend & Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag" data-level="75">Node.js</span>
+            <span class="skill-tag" data-level="70">Prisma</span>
+            <span class="skill-tag" data-level="80">Git</span>
+            <span class="skill-tag" data-level="75">spaCy</span>
+            <span class="skill-tag" data-level="75">Scikit-learn</span>
+            <span class="skill-tag" data-level="70">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3 class="skill-group-title">Soft Skills</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Leadership</span>
+            <span class="skill-tag">Event Management</span>
+            <span class="skill-tag">Problem Solving</span>
+            <span class="skill-tag">Team Collaboration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section class="section" id="achievements" data-title="Achievements">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">07.</span> Achievements</h2>
+      <div class="achievements-grid">
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">💼</div>
+          <h3>Deloitte Australia</h3>
+          <p>Technology Job Simulation — Jul 2025</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">📊</div>
+          <h3>Project Management</h3>
+          <p>London School of Business and Finance — Jun 2025</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">📈</div>
+          <h3>Data Analysis & Viz</h3>
+          <p>Data Analysis and Visualization with Python — Microsoft — Jun 2025</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">🌐</div>
+          <h3>Web Dev with Python</h3>
+          <p>Web Development with Python — Microsoft — Jun 2025</p>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon">🎾</div>
+          <h3>National-Level Tennis</h3>
+          <p>Competitive national-level lawn tennis player</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section" id="testimonials" data-title="Testimonials">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">08.</span> What People Say</h2>
+      <div class="testimonials-carousel">
+        <div class="testimonial-track" id="testimonialTrack">
+          <div class="testimonial-slide glass-card">
+            <div class="testimonial-quote">"Arnav is one of the most driven interns I've worked with. He picks up new
+              frameworks quickly and delivers clean, production-ready code."</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👨‍💻</div>
+              <div><strong>Mentor</strong><br><span>Mirai School of Technology</span></div>
+            </div>
+          </div>
+          <div class="testimonial-slide glass-card">
+            <div class="testimonial-quote">"His work on AI-driven models and NLP was impressive — Arnav demonstrated
+              strong analytical thinking and ethical AI awareness."</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👩‍💼</div>
+              <div><strong>Project Lead</strong><br><span>RightWalk Foundation</span></div>
+            </div>
+          </div>
+          <div class="testimonial-slide glass-card">
+            <div class="testimonial-quote">"Great team player during hackathons. Arnav brings energy, creative
+              solutions, and doesn't stop until the problem is solved."</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">🧑‍🎓</div>
+              <div><strong>Hackathon Teammate</strong><br><span>UPES Dehradun</span></div>
+            </div>
+          </div>
+          <div class="testimonial-slide glass-card">
+            <div class="testimonial-quote">"Beyond his technical skills, Arnav is a natural leader and communicator.
+              He organized large-scale events with confidence and clarity."</div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👨‍🏫</div>
+              <div><strong>Faculty Mentor</strong><br><span>UPES CSE Department</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-controls">
+          <button class="testimonial-btn" id="testimonialPrev" aria-label="Previous">←</button>
+          <div class="testimonial-dots" id="testimonialDots"></div>
+          <button class="testimonial-btn" id="testimonialNext" aria-label="Next">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visitor Globe Section -->
+  <section class="section" id="globe-section" data-title="Visitor Globe">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">09.</span> Visitors Around the World</h2>
+      <div class="globe-wrapper">
+        <canvas id="globeCanvas" width="500" height="500"></canvas>
+        <div class="globe-info">
+          <p>This interactive globe shows where portfolio visitors come from. Points of light represent visitor
+            locations across the world.</p>
+          <div class="globe-stats">
+            <div class="globe-stat"><span class="globe-stat-num" id="visitorCount">0</span><span>Total Visitors</span>
+            </div>
+            <div class="globe-stat"><span class="globe-stat-num" id="countryCount">0</span><span>Countries</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact" data-title="Get In Touch">
+    <div class="section-container">
+      <h2 class="section-title"><span class="title-number">10.</span> Get In Touch</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="contact-tagline">Have a project in mind, or just want to say hello? My inbox is always open.</p>
+          <div class="contact-details">
+            <div class="contact-item"><span>📍</span> Lucknow, India</div>
+            <div class="contact-item"><span>📞</span> +91 9453833395</div>
+            <div class="contact-item"><span>✉️</span> arnavgargdps@gmail.com</div>
+          </div>
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/arnavgarg-upes/" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/ArnavGarg7" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+              GitHub
+            </a>
+            <a href="https://www.hackerrank.com/profile/arnavgargdps" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path
+                  d="M12 0c1.285 0 9.75 4.886 10.392 6 .645 1.115.645 10.885 0 12S13.287 24 12 24s-9.75-4.886-10.395-6c-.641-1.115-.641-10.885 0-12C2.25 4.886 10.715 0 12 0zm2.295 6.799c-.141 0-.258.115-.258.258v3.875H9.963V7.057c0-.143-.117-.258-.258-.258h-1.46c-.14 0-.254.115-.254.258v9.876c0 .14.114.254.254.254h1.46c.141 0 .258-.114.258-.254v-3.971h4.074v3.971c0 .14.117.254.258.254h1.46c.141 0 .254-.114.254-.254V7.057c0-.143-.113-.258-.254-.258h-1.46z" />
+              </svg>
+              HackerRank
+            </a>
+          </div>
+        </div>
+        <form class="contact-form glass-card" id="contactForm">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="What's on your mind?" required></textarea>
+          </div>
+          <button type="submit" class="btn-glow btn-full" id="submitBtn">Send Message</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Arnav Garg. Designed & built with ☕ and curiosity.</p>
+    <p class="footer-hint">Press <kbd>Ctrl+K</kbd> to open the command palette</p>
+    <button id="destroyBtn" class="btn-outline"
+      style="margin-top: 15px; border-color: #ef4444; color: #ef4444; padding: 6px 16px; font-size: 0.8rem;">🧨 Do Not
+      Click</button>
+  </footer>
+
+  <!-- Chatbot -->
+  <button class="chatbot-fab" id="chatbotFab" aria-label="Open AI Chat">
+    <span class="chatbot-fab-icon">💬</span>
+    <span class="chatbot-fab-text">Ask AG</span>
+  </button>
+  <div class="chatbot-panel hidden" id="chatbotPanel">
+    <div class="chatbot-header">
+      <h3>🤖 Ask AG</h3>
+      <button class="chatbot-close" id="chatbotClose">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chat-message bot">
+        <p>Hey! I'm Arnav's AI assistant. Ask me anything about him — skills, projects, education, or just say
+          hi! 👋</p>
+      </div>
+    </div>
+    <div class="chatbot-chips" id="chatbotChips">
+      <button class="chip" data-msg="Who is Arnav?">Who is Arnav?</button>
+      <button class="chip" data-msg="Show me his projects">Projects</button>
+      <button class="chip" data-msg="What are his skills?">Skills</button>
+      <button class="chip" data-msg="Download resume">Resume</button>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Type a message..." />
+      <button id="chatSend" aria-label="Send">➤</button>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="contact.js"></script>
+</body>
+
+</html>

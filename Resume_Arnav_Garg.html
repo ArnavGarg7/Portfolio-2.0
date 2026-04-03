@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnav Garg - Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #475569;
+            --accent-color: #2563eb;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: var(--text-main);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            background-color: #fff;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+        }
+
+        .contact-info {
+            font-size: 13px;
+            color: var(--secondary-color);
+        }
+
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .contact-info a:hover {
+            border-bottom-color: var(--secondary-color);
+        }
+
+        h2 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 4px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .education-item {
+            font-size: 13.5px;
+            margin-bottom: 6px;
+        }
+
+        ul {
+            margin-top: 4px;
+            margin-bottom: 12px;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            font-size: 13.5px;
+        }
+
+        .skills-list li {
+            margin-bottom: 4px;
+        }
+
+        p {
+            font-size: 13.5px;
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        .experience-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .experience-subtitle {
+            font-style: italic;
+            font-size: 13px;
+            margin-bottom: 4px;
+            color: var(--secondary-color);
+        }
+
+        .experience-block {
+            margin-bottom: 16px;
+        }
+
+        .project-item {
+            margin-bottom: 8px;
+            font-size: 13.5px;
+        }
+
+        .project-item strong {
+            color: var(--primary-color);
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .experience-block,
+            .project-item,
+            .education-item {
+                page-break-inside: avoid;
+            }
+
+            h2 {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ARNAV GARG</h1>
+        <div class="contact-info">
+            Lucknow, India &bull; +91 9453833395 &bull; <a
+                href="mailto:arnavgargdps@gmail.com">arnavgargdps@gmail.com</a><br>
+            <a href="https://linkedin.com/in/arnavgarg-upes/" target="_blank">LinkedIn</a> &bull;
+            <a href="https://github.com/ArnavGarg7" target="_blank">GitHub</a> &bull;
+            <a href="https://www.hackerrank.com/profile/arnavgargdps" target="_blank">HackerRank</a>
+        </div>
+    </header>
+
+    <section>
+        <h2>TECHNICAL SUMMARY</h2>
+        <p>
+            Computer Science undergraduate at UPES with strong interests in software development, AI, and data-driven
+            systems. Experienced with Python, C++, JavaScript, and web technologies. Skilled in building practical,
+            scalable solutions with a focus on AI/ML and full-stack development.
+        </p>
+    </section>
+
+    <section>
+        <h2>EDUCATION</h2>
+        <div class="education-item">
+            <strong>B.Tech (Computer Science)</strong> — University of Petroleum and Energy Studies, Dehradun — Expected
+            2028
+        </div>
+    </section>
+
+    <section>
+        <h2>TECHNICAL SKILLS</h2>
+        <ul class="skills-list">
+            <li>Python, C++, Java, JavaScript, TypeScript, Kotlin</li>
+            <li>React, Next.js, HTML5 & CSS3, Tailwind CSS, React Native</li>
+            <li>Node.js, Prisma, REST APIs</li>
+            <li>spaCy, Scikit-learn, NLP, Machine Learning</li>
+            <li>Git, Version Control, Debugging & Performance</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>SOFT SKILLS</h2>
+        <ul class="skills-list">
+            <li>Leadership & Event Management</li>
+            <li>Problem Solving</li>
+            <li>Team Collaboration</li>
+            <li>Communication</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>EXPERIENCE</h2>
+
+        <div class="experience-block">
+            <div class="experience-title">AIML Intern (TasteAI Division)</div>
+            <div class="experience-subtitle">TagTaste Foods Private Limited &bull; 06/2026 – 07/2026</div>
+            <ul>
+                <li>Worked closely with the team on real-world applications of Artificial Intelligence within the TasteAI ecosystem.</li>
+                <li>Developed practical skills and gained direct industry exposure to modern AI implementation.</li>
+            </ul>
+        </div>
+
+        <div class="experience-block">
+            <div class="experience-title">AI Intern</div>
+            <div class="experience-subtitle">Mirai School of Technology — Remote &bull; 06/2025 – 08/2025</div>
+            <ul>
+                <li>Designed AI-driven models for detecting mental health deterioration using behavioral patterns.</li>
+                <li>Conducted NLP-based sentiment analysis using spaCy and Scikit-learn.</li>
+                <li>Explored ethical AI approaches for bias mitigation and interpretability.</li>
+            </ul>
+        </div>
+
+        <div class="experience-block">
+            <div class="experience-title">Social Intern</div>
+            <div class="experience-subtitle">RightWalk Foundation — Lucknow &bull; 05/2025 – 07/2025</div>
+            <ul>
+                <li>Contributed to data-driven initiatives promoting educational equality and policy research.</li>
+            </ul>
+        </div>
+
+        <div class="experience-block">
+            <div class="experience-title">Full Stack Developer</div>
+            <div class="experience-subtitle">Unified Mentor Pvt. Ltd. — Remote &bull; 2024 – 2025</div>
+            <ul>
+                <li>Developed and maintained scalable full-stack web applications.</li>
+                <li>Built responsive, high-performance user interfaces.</li>
+                <li>Collaborated with cross-functional teams on feature implementation.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>PROJECTS</h2>
+        <ul>
+            <li class="project-item"><strong>FactForge (Google Gen AI Hackathon)</strong> — Python, Google Gemini.
+                AI-driven fact-checking and verification tool utilizing advanced LLMs.</li>
+            <li class="project-item"><strong>AI Resume Analyzer</strong> — React Router, TypeScript, TailwindCSS.
+                Full-stack AI-powered resume analysis and review tool with server-side rendering.</li>
+            <li class="project-item"><strong>Nexus</strong> — Kotlin, Jetpack Compose, MVVM.
+                Android app for comic book fans to navigate universes and discover reading paths.</li>
+            <li class="project-item"><strong>MediMeet</strong> — Next.js, Prisma, Clerk, Vonage.
+                Full-stack telemedicine platform with video consultations and scheduling.</li>
+            <li class="project-item"><strong>Scholify</strong> — React, Node.js, Database.
+                Full-stack web application for tracking SGPA/CGPA, attendance, and placements.</li>
+            <li class="project-item"><strong>PM-DDKY Build4Bharat</strong> — JavaScript, Python, Data Analytics.
+                Smart governance platform for PM DDKY initiative.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>CERTIFICATIONS & ACHIEVEMENTS</h2>
+        <ul>
+            <li>Deloitte Australia — Technology Job Simulation (Jul 2025)</li>
+            <li>Project Management — London School of Business and Finance (Jun 2025)</li>
+            <li>Data Analysis and Visualization with Python — Microsoft (Jun 2025)</li>
+            <li>Web Development with Python — Microsoft (Jun 2025)</li>
+            <li>Build4Bharat Hackathon — PM-DDKY Smart Governance (Team Kishta Coders)</li>
+            <li>Google Gen AI Hackathon (participant)</li>
+            <li>CSI Hackathons (participant)</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>POSITION OF RESPONSIBILITY</h2>
+        <ul>
+            <li>Core Member, CSI UPES — Events and Management & Records Subcommittee</li>
+            <li>Events Lead, Sphurit — Official Sports Committee UPES</li>
+            <li>Core Member, Jigyasa — UPES Quizzing Club</li>
+            <li>Contributor, GDGoC — Google Developer Group UPES</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>ACHIEVEMENTS</h2>
+        <ul>
+            <li>National-level lawn tennis player</li>
+            <li>Interests: Painting, Novel Reading, Community Leadership</li>
+        </ul>
+    </section>
+
+</body>
+
+</html>
