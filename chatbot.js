@@ -31,7 +31,7 @@
             college: 'University of Petroleum and Energy Studies (UPES), Dehradun',
             degree: 'B.Tech Computer Science',
             graduation: 'Expected 2028',
-            linkedin: 'https://www.linkedin.com/in/arnavgarg-upes/',
+            linkedin: 'https://www.linkedin.com/in/arnavgarg7115/',
             github: 'https://github.com/ArnavGarg7',
             hackerrank: 'https://www.hackerrank.com/profile/arnavgargdps',
             status: 'Actively looking for tech internships'
@@ -96,10 +96,10 @@
         projects: [
             {
                 name: 'FactForge',
-                description: 'AI-powered fact-checking tool built for the Google Gen AI Hackathon. Uses Google Gemini to verify claims against trusted sources.',
-                tech: ['Gen AI', 'Google Gemini', 'Python'],
-                github: 'https://github.com/ArnavGarg7/FactForge',
-                highlight: 'Built during a hackathon, demonstrates ability to ship fast under pressure'
+                description: 'AI-powered fact-checking & OSINT tool to verify claims and track misinformation. Built for the Google Gen AI Hackathon.',
+                tech: ['React', 'FastAPI', 'Google Gemini'],
+                github: 'https://github.com/ArnavGarg7/FactForge_Solution',
+                highlight: 'Comprehensive misinformation tracking platform'
             },
             {
                 name: 'AI Resume Analyzer',
@@ -128,6 +128,20 @@
                 tech: ['React', 'Node.js', 'Database'],
                 github: 'https://github.com/ArnavGarg7/Scholify',
                 highlight: 'Comprehensive student tracking and management platform'
+            },
+            {
+                name: 'Apex',
+                description: 'Premium Formula 1 data analytics and strategy platform with interactive telemetry and 3D car visualizations.',
+                tech: ['React', 'FastAPI', 'Three.js', 'XGBoost'],
+                github: 'https://github.com/ArnavGarg7/Apex',
+                highlight: 'Complex data visualization and predictive strategy modeling'
+            },
+            {
+                name: 'Rent-a-Car',
+                description: 'Java-based Car Rental Simulation leveraging robust Object Oriented Programming principles and design patterns.',
+                tech: ['Java', 'JavaFX', 'OOP'],
+                github: 'https://github.com/ArnavGarg7/Car-Rental-Simulation-',
+                highlight: 'Strong demonstration of core software engineering and design patterns'
             },
             {
                 name: 'PM-DDKY Build4Bharat',
@@ -403,7 +417,7 @@
         },
         {
             patterns: ['bye', 'goodbye', 'see you', 'later', 'cya'],
-            handler: () => "Bye! 👋 Great chatting with you! If you liked what you saw, consider connecting with Arnav on [LinkedIn](https://www.linkedin.com/in/arnavgarg-upes/)! 💼"
+            handler: () => "Bye! 👋 Great chatting with you! If you liked what you saw, consider connecting with Arnav on [LinkedIn](https://www.linkedin.com/in/arnavgarg7115/)! 💼"
         },
         {
             patterns: ['why should i hire', 'why hire', 'why arnav', 'what makes him special', 'strengths'],

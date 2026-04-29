@@ -55,7 +55,7 @@ const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY';
 
 ## 📬 Contact
 *   **Email:** arnavgargdps@gmail.com
-*   **LinkedIn:** [Arnav Garg](https://www.linkedin.com/in/arnavgarg-upes/)
+*   **LinkedIn:** [Arnav Garg](https://www.linkedin.com/in/arnavgarg7115/)
 *   **GitHub:** [@ArnavGarg7](https://github.com/ArnavGarg7)
 *   **HackerRank:** [arnavgargdps](https://www.hackerrank.com/profile/arnavgargdps)
 
