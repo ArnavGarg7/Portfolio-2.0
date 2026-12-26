@@ -96,7 +96,7 @@ textarea{resize:vertical}button.btn{font:inherit;font-weight:700;border:0;cursor
 
 <section id="opensource" class="right"><div class="sheet" data-paper>
 <h2>Hackathons and open source</h2>
-<div class="item"><h3>VoiceShield</h3><p class="soft">Smart India Hackathon 2026, team Red Flags</p><p>Flags AI-cloned voices and scams while the call is still going. It listens to how a voice was made, what’s being said and where the call came from, then warns you before you send any money.</p><p>I built it with my team. My part, the intelligence layer, spots 12 categories of scam talk in English, Hindi and Hinglish, with a 0.98 F1 score on our 81-sample benchmark.</p><div class="links"><a href="https://github.com/Ojas2095/voiceshield">See VoiceShield</a></div></div>
+<div class="item"><h3>VoiceShield</h3><p class="soft">Smart India Hackathon 2026, team Red Flags</p><p>Flags AI-cloned voices and scams while the call is still going. It listens to how a voice was made, what’s being said and where the call came from, then warns you before you send any money.</p><p>I built it with my team. My part, the intelligence layer, spots 12 categories of scam talk in English, Hindi and Hinglish, with a 0.98 F1 score on our 81-sample benchmark.</p><div class="links"><a href="https://github.com/ArnavGarg7/voiceshield">See VoiceShield</a></div></div>
 <div class="item"><h3>kornia</h3><p>Fixed a colour conversion bug in this computer vision library for PyTorch (12,000+ stars), and corrected the test that had been hiding it.</p><div class="links"><a href="https://github.com/kornia/kornia/pull/3677">See the merged fix</a></div></div>
 <div class="item"><h3>In review</h3><p><a href="https://github.com/continuedev/continue/pull/12886">Continue</a>: image attachments that didn’t work on Windows in this AI coding agent.</p><p><a href="https://github.com/deepchem/deepchem/pull/4910">DeepChem</a>: a safeguard against deleting a dataset folder by accident.</p></div>
 <div class="item"><h3>FactForge</h3><p class="soft">Google Gen AI Hackathon</p><p>Checks claims and tracks misinformation, using Gemini.</p><div class="links"><a href="https://github.com/ArnavGarg7/FactForge_Solution">Code</a></div></div>
@@ -111,7 +111,7 @@ textarea{resize:vertical}button.btn{font:inherit;font-weight:700;border:0;cursor
 <div style="--c:#b9e06a"><h3>The matches</h3><p>Two years on the events team at Sphurit, the university’s sports committee.</p></div>
 <div style="--c:#ffc774"><h3>The questions</h3><p>Core member of Jigyasa, the quizzing club, and a contributor to GDG on Campus.</p></div>
 </div>
-<p>And the tennis court? I used to play at national level. These days I paint and read novels.</p>
+<p>And the tennis court? I used to play at national level. These days I paint, and I read a lot of romance novels, mostly Ali Hazelwood and Lauren Asher. That’s why there’s always a book by the court.</p>
 </div></section><div class="gap"></div>
 
 <section id="fix" class="right"><div class="sheet" data-paper>
@@ -132,7 +132,8 @@ textarea{resize:vertical}button.btn{font:inherit;font-weight:700;border:0;cursor
 <script>
 (()=>{
 const FS=`precision highp float;
-uniform vec2 R;uniform float K,F,cam,wet;uniform sampler2D N;uniform vec4 B[8];uniform vec3 A[5],C[5];
+uniform vec2 R;uniform float K,F,cam,wet;uniform sampler2D N;uniform vec4 B[8];uniform vec3 A[5],C[5];uniform sampler2D T,V;uniform vec4 KA,KB;
+vec4 book(vec4 k,vec2 q){vec2 u=(q-k.xy)/k.zw+.5;return (k.z<=0.||u.x<0.||u.x>1.||u.y<0.||u.y>1.)?vec4(0.):texture2D(V,u);}
 vec4 n(vec2 p){return texture2D(N,p/256.);}
 float edge(float d,float w){return exp(-abs(d)/w);}
 void main(){
@@ -183,6 +184,15 @@ void main(){
  pig*=1.-on*(.22+.38*mesh);
  pig=mix(pig,vec3(.98),(1.-smoothstep(2.,3.6,abs(q.y-nt)))*step(abs(nX),6.4));
  pig*=1.-.75*(1.-smoothstep(1.5,3.,abs(abs(nX)-6.4)*R.y/nZ))*step(nt-3.,q.y)*step(q.y,ny+2.);
+ // the novel this is painted on: print shows faintly through the wash
+ float ink=texture2D(T,p/R).r;
+ pig*=1.-ink*.27*(1.-max(tm,gm))*(.55+.9*smoothstep(.3,.65,big.b));
+ // the open book beside the court
+ vec2 bq=p+(mid.rg-.5)*5.+(fine.ba-.5)*2.4;
+ vec4 bk=mix(book(KA,bq),book(KB,bq),m);
+ vec2 sh=bq-vec2(7.,9.);float sa=mix(book(KA,sh).a,book(KB,sh).a,m);
+ pig*=1.-.42*sa*(1.-bk.a);
+ if(bk.a>.01){vec3 bc=bk.rgb/bk.a;float bd=.72+.75*(n(p*.9+60.).g)+.25*(fine.r-.5);pig=mix(pig,pow(max(bc,.02),vec3(bd)),bk.a);}
  // bare paper around the writing
  float r=1e4;
  for(int i=0;i<8;i++){vec4 b=B[i];if(b.z<=0.)continue;vec2 e=abs(p-b.xy)-b.zw;float s=length(max(e,0.))+min(max(e.x,e.y),0.);r=min(r,s);}
@@ -229,10 +239,34 @@ if(gl){const pr=gl.createProgram();
  const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,noise());
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
- U={};for(const u of['R','K','F','cam','wet','B','A','C'])U[u]=gl.getUniformLocation(pr,u);}
+ U={};gl.uniform1i(gl.getUniformLocation(pr,'N'),0);gl.uniform1i(gl.getUniformLocation(pr,'T'),1);gl.uniform1i(gl.getUniformLocation(pr,'V'),2);
+ for(const u of['KA','KB','R','K','F','cam','wet','B','A','C'])U[u]=gl.getUniformLocation(pr,u);}
+// Jane Austen on reading, from Pride and Prejudice (1813, public domain)
+const RIGHT='How pleasant it is to spend an evening in this way! I declare after all there is no enjoyment like reading! How much sooner one tires of any thing than of a book! When I have a house of my own, I shall be miserable if I have not an excellent library.'.split(' ');
+function tex(unit,src){gl.activeTexture(gl.TEXTURE0+unit);if(!tex[unit]){tex[unit]=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex[unit]);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b)}
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.activeTexture(gl.TEXTURE0);}
+function print(){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.scale(c.width/W,c.height/H);x.fillStyle='#000';x.fillRect(0,0,W,H);x.fillStyle='#fff';
+ const fs=W<760?14:17,lh=fs*1.62;x.font=fs+'px Georgia,"Times New Roman",serif';const cols=W<760?[[18,W-36]]:[[W*.045,W*.42],[W*.535,W*.42]];let k=0;
+ for(const[cx,cw]of cols)for(let y=(k=cx<W*.5&&W>=760?23:0,W<760?96:112);y<H*.42;y+=lh){let l=[],w=0;for(;;){const t=RIGHT[k%RIGHT.length],tw=x.measureText(t).width;if(l.length&&w+tw+l.length*fs*.24>cw)break;l.push([t,tw]);w+=tw;k++}
+  const gap=(cw-w)/Math.max(1,l.length-1);let px=cx;for(const[t,tw]of l){x.fillText(t,px,y);px+=tw+gap}}
+ tex(1,c);}
+// the open book: pages turn during each rally, so it is finished by the last section
+const bc=document.createElement('canvas');bc.width=640;bc.height=400;const bx2=bc.getContext('2d');let bookKey='';
+function page(x,sx,top,bot,lift,fill){const c=320;x.beginPath();x.moveTo(c,96);x.quadraticCurveTo(c+(top[0]-c)*.45,66-lift*.9,top[0],top[1]-lift);x.lineTo(bot[0],bot[1]-lift);x.quadraticCurveTo(c+(bot[0]-c)*.45,288-lift*.9,c,322);x.closePath();x.fillStyle=fill;x.fill();x.strokeStyle='#59608f';x.lineWidth=2.5;x.stroke()}
+function lines(x,s,last){x.strokeStyle='#8388ad';x.lineWidth=3;for(let i=0;i<8;i++){const q=i/7.6,yo=118+q*165,x0=320+s*(34-q*3),x1=320+s*(178+q*36);if(last&&i>2)break;x.beginPath();x.moveTo(x0,yo);x.quadraticCurveTo((x0+x1)/2,yo-20,i%4===3?x0+(x1-x0)*.6:x1,yo-(i%4===3?8:2));x.stroke()}
+ if(last){x.fillStyle='#e23d72';x.save();x.translate(320+s*118,222);x.scale(1.5,1.1);x.beginPath();x.moveTo(0,14);x.bezierCurveTo(-30,-8,-14,-28,0,-12);x.bezierCurveTo(14,-28,30,-8,0,14);x.fill();x.restore()}}
+function drawBook(p,turn){const key=p.toFixed(3)+turn.toFixed(2);if(key===bookKey)return;bookKey=key;const x=bx2;x.clearRect(0,0,640,400);x.lineJoin='round';
+ x.fillStyle='#7c2f86';x.beginPath();x.moveTo(100,82);x.lineTo(540,82);x.lineTo(612,338);x.quadraticCurveTo(470,330,320,352);x.quadraticCurveTo(170,330,28,338);x.closePath();x.fill();
+ const L=4+22*p,Rr=4+22*(1-p);
+ for(let i=3;i>=0;i--){const a=L*i/3,b=Rr*i/3;page(x,-1,[118-a*.35,88+a*.35],[52-a*.6,300+a],0,i?'#dfe0ec':'#fdfdfb');page(x,1,[522+b*.35,88+b*.35],[588+b*.6,300+b],0,i?'#dfe0ec':'#fdfdfb')}
+ lines(x,-1);lines(x,1,p>.995);
+ if(turn>0&&turn<1){const a=turn*Math.PI,cx=Math.cos(a),up=Math.sin(a)*92;page(x,1,[320+cx*202,88],[320+cx*268,300],up,'#f3f3fa')}
+ x.fillStyle='#e23d72';x.beginPath();x.moveTo(314,94);x.lineTo(327,94);x.quadraticCurveTo(338,250,350,384);x.lineTo(338,374);x.lineTo(328,390);x.quadraticCurveTo(322,240,314,94);x.fill();
+ tex(2,bc);}
+const bookAt=(i,g)=>{const w=Math.min(290,Math.max(150,W*.215));return[(W<760?(i%2?.27:.73):(i%2?.17:.83))*W-(ball(g).x-side(i))*W*.12,H*.885,w,w*.6]};
 function size(){W=document.documentElement.clientWidth;H=innerHeight;const dpr=Math.min(devicePixelRatio||1,2);
  K=Math.min(dpr,Math.sqrt(1.5e6/(W*H)));cv.width=W*K;cv.height=H*K;rv.width=W*dpr;rv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
- if(gl)gl.viewport(0,0,cv.width,cv.height);dirty=true;}
+ if(gl){gl.viewport(0,0,cv.width,cv.height);print()}dirty=true;}
 const cl=x=>Math.max(0,Math.min(1,x));
 // where we are: even = reading a section, odd = the ball is in play
 function where(y){for(let i=0;i<secs.length;i++){const s=secs[i],a=s.offsetTop-(i?H*.35:0),b=s.offsetTop+s.offsetHeight-H*.75;
@@ -274,7 +308,8 @@ function draw(now){requestAnimationFrame(draw);if(t0===null)t0=now;
  const g=where(sy),k=Math.floor(g),odd=k%2,i=Math.min(k>>1,6),f=g-k,F=odd?cl((f-.48)/.5):0,call=CALL[odd&&f>.6?i+1:i];
  if(call!==cur){cur=score.textContent=call}
  if(gl){const bx=new Float32Array(32);let c=0;for(const e of papers){const r=e.getBoundingClientRect();if(r.bottom<-150||r.top>H+150||c>7)continue;bx.set([(r.left+r.right)/2,(r.top+r.bottom)/2,r.width/2,r.height/2],4*c++)}
-  gl.uniform2f(U.R,W,H);gl.uniform1f(U.K,K);gl.uniform1f(U.F,F);gl.uniform1f(U.wet,wet);
+  const n=secs.length-1,tp=odd?f*3:0,tf=tp%1,tn=Math.floor(tp);drawBook(Math.min(1,(i+(odd?(tn+(tf>.5?1:0))/3:0))/n),odd&&!still?tf*tf*(3-2*tf):0);
+  const ka=bookAt(i,odd?2*i+1:g),kb=bookAt(Math.min(i+1,n),2*i+2);gl.uniform4fv(U.KA,ka);gl.uniform4fv(U.KB,odd?kb:ka);gl.uniform2f(U.R,W,H);gl.uniform1f(U.K,K);gl.uniform1f(U.F,F);gl.uniform1f(U.wet,wet);
   gl.uniform1f(U.cam,(ball(g).x-.5)*3);gl.uniform4fv(U.B,bx);gl.uniform3fv(U.A,SURF[i]);gl.uniform3fv(U.C,SURF[Math.min(i+1,6)]);gl.drawArrays(gl.TRIANGLES,0,3);}
  rally(g,now);}
 addEventListener('resize',size);document.fonts&&document.fonts.ready.then(()=>dirty=true);
